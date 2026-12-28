@@ -28,7 +28,7 @@ ${cfg.robotoBold ? '<link rel="stylesheet" href="/assets/roboto.css">\n' : ''}<s
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="age"><div class="wrap"><b aria-hidden="true">-18</b><span>Contenu interdit aux moins de 18 ans. Les jeux d’argent sont interdits aux mineurs.</span></div></div>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30">${esc(cfg.siteName)}</a>
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="37" height="37">${esc(cfg.siteName)}</a>
 <nav aria-label="Navigation principale"><ul>${nav}</ul></nav>
 </div></header>
 <main id="contenu">
