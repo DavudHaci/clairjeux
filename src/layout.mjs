@@ -6,7 +6,7 @@ const FOOT = [['/fonctionnement-du-comparateur/', 'Fonctionnement du comparateur
 export const nbsp = html => html.split(/(<script[\s\S]*?<\/script>|<[^>]+>)/).map((s, i) => i % 2 ? s : s
   .replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/(\d) (?=h\b)/g, '$1\u00a0')).join('');
 
-export function layout(page, { cfg, prod, base, frDate }) {
+export function layout(page, { cfg, prod, base, frDate, licences }) {
   const { path, title, desc, body, crumb, nav: section } = page;
   const nav = NAV.map(([h, t]) => `<li><a href="${h}"${path === h ? ' aria-current="page"' : section === h ? ' aria-current="true"' : ''}>${t}</a></li>`).join('');
   const index = prod && path !== '/404.html';
@@ -38,6 +38,7 @@ ${body}
 <footer><div class="wrap">
 <p class="statement">Tous les liens de ce site vers des sites de jeux mènent exclusivement à des opérateurs agréés en France par l’Autorité nationale des jeux (ANJ).</p>
 <p>${esc(cfg.siteName)} est un site de comparaison. Il n’organise aucun jeu, ne prend aucun pari, n’encaisse aucun dépôt et n’est pas un site officiel de l’ANJ. Agréments relevés sur anj.fr le ${frDate(cfg.anjCheckedAt)}.</p>
+<p class="licences">Titulaires et numéros d’agrément ANJ. ${licences.map(l => `<span>${esc(l)}</span>`).join(' ')}</p>
 <ul>${FOOT.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
 <p>Aide aux joueurs et à leurs proches : <a href="https://www.joueurs-info-service.fr/">joueurs-info-service.fr</a>, <a href="tel:+33974751313">09 74 75 13 13</a> (appel non surtaxé). Se faire interdire de jeux : <a href="https://interdictiondejeux.anj.fr/">interdictiondejeux.anj.fr</a>.</p>
 </div></footer>

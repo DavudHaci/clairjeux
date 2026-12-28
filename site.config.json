@@ -1,6 +1,6 @@
 {
   "siteName": "Clair Jeux",
-  "siteUrl": null,
+  "siteUrl": "https://clairjeux.com",
   "editor": {
     "fullName": null,
     "address": null,
@@ -9,24 +9,24 @@
     "registration": null
   },
   "host": {
-    "name": null,
-    "address": null,
-    "phone": null,
-    "logRetention": null
+    "name": "Vercel Inc.",
+    "address": "440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis",
+    "phone": "+1 559 288 7060",
+    "logRetention": "1 jour dans l’espace de gestion de l’éditeur. Vercel peut conserver certaines données techniques plus longtemps pour son propre compte, selon sa politique de confidentialité."
   },
   "mail": {
     "provider": "Google (Gmail)",
-    "transfers": "L’éditeur est établi en Azerbaïdjan, hors de l’Union européenne. Il consulte depuis ce pays les messages que vous lui envoyez et, si nécessaire, les journaux techniques. La Commission européenne n’a pas adopté de décision d’adéquation pour l’Azerbaïdjan. Google peut traiter les messages hors de l’Union européenne, notamment aux États-Unis.",
-    "safeguard": null
+    "transfers": "L’éditeur est établi en Azerbaïdjan, hors de l’Union européenne. Il consulte depuis ce pays les messages que vous lui envoyez et, si nécessaire, les journaux techniques. La Commission européenne n’a pas adopté de décision d’adéquation pour l’Azerbaïdjan. Le site est hébergé par Vercel Inc., société établie aux États-Unis. Google peut traiter les messages hors de l’Union européenne, notamment aux États-Unis.",
+    "safeguard": "Pour les traitements aux États-Unis, Google LLC et Vercel Inc. déclarent être certifiées au titre du cadre de protection des données UE-États-Unis. Pour les autres pays sans décision d’adéquation, Google déclare recourir aux clauses contractuelles types de la Commission européenne lorsqu’elles sont requises (policies.google.com/privacy/frameworks)."
   },
   "euRepresentative": null,
   "trackingHosts": [],
   "contracts": ["betsson", "bwin", "circusbet"],
-  "capitalLinks": null,
-  "updateFrequency": null,
+  "capitalLinks": "",
+  "updateFrequency": "au moins une fois par mois",
   "govLogo": null,
   "robotoBold": "roboto-bold.woff2",
   "anjCheckedAt": "2026-12-26",
-  "updatedAt": "2026-12-26",
-  "policiesUpdatedAt": "2026-12-27"
+  "updatedAt": "2026-12-28",
+  "policiesUpdatedAt": "2026-12-28"
 }

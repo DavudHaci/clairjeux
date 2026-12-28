@@ -69,17 +69,17 @@ bwin: {
 },
 circusbet: {
   tagline: 'Site de paris sportifs, qui a pris la suite de BarrièreBet en 2024.',
-  group: 'Soft Construct / BetConstruct, sous la marque de Gaming1', seat: 'Neuilly-sur-Seine (Hauts-de-Seine)',
+  group: 'Soft Construct / BetConstruct ou groupe Circus (Gaming1), selon les documents de l’ANJ', seat: 'Neuilly-sur-Seine (Hauts-de-Seine)',
   intro: [
     'Circusbet est exploité par BCFR2, une société immatriculée en avril 2021 à Neuilly-sur-Seine. Le site a pris la suite de BarrièreBet, la marque de paris sportifs lancée en 2020 par le groupe de casinos Barrière.',
-    'La société agréée n’a pas changé, mais son partenaire commercial, si. Selon le rapport annuel 2024 de l’ANJ, BCFR2 appartient au groupe Soft Construct / BetConstruct. Elle a d’abord travaillé avec Barrière, puis avec Gaming1, la branche jeux du groupe belge Ardent, à qui appartient la marque Circusbet. Le site a ouvert en juin 2024.',
+    'La société agréée n’a pas changé, mais la marque, si. Les documents de l’ANJ ne décrivent pas tous son groupe de la même façon. Selon le rapport annuel 2024, BCFR2 appartient au groupe Soft Construct / BetConstruct. Selon la décision du 17 décembre 2024 sur sa stratégie promotionnelle, l’opérateur est passé la même année du groupe Barrière au groupe Circus. Circus est une marque de Gaming1, la branche jeux du groupe belge Ardent. Le site a ouvert en juin 2024.',
     'Au registre des entreprises, BCFR2 a pour dirigeant la société Soft Construct France.'],
   sport: 'Circusbet propose uniquement des paris sportifs. L’agrément ne couvre ni le poker ni les paris hippiques.',
   time: [['7 juillet 2022', 'Agrément de BCFR2 pour les paris sportifs.'], ['30 mai 2024', 'L’ANJ autorise BCFR2 à utiliser un nouveau nom de domaine.'], ['Juin 2024', 'Ouverture de Circusbet, qui remplace BarrièreBet.']],
   lic: [['sport', '0059-PS-2022-07-07', null, '2022-07-07', '2022-193', '2022-07/D%C3%A9cision%202022-193_Agr%C3%A9ment_Initial_ParisSportifs_BCFR2.pdf']],
   contact: [form('https://www.circusbet.fr/contactez-nous')],
   same: ['daznbet', 'vbet'], sameWhy: 'Soft Construct France dirige aussi les sociétés qui exploitent',
-  src: [REG('898425434'), ['ANJ, rapport annuel 2024', D + '2026-03/Rapport%20annuel%202024%20WEB.pdf'], ['ANJ, décision n° 2024-116, ajout de circusbet.fr', D + '2024-06/D%C3%A9cision%202024-116_Ajout%20de%20nom%20de%20domaine_BCFR2.pdf'], ['SBC News, 19 juin 2024, « BetConstruct launches Circusbet.fr with Gaming1 »', null], ['circusbet.fr, mentions de bas de page', null], ['iGaming Business, septembre 2020, lancement de BarrièreBet', null], ['Eurosport, 2026, présentation de Circusbet', null]],
+  src: [REG('898425434'), ['ANJ, rapport annuel 2024', D + '2026-03/Rapport%20annuel%202024%20WEB.pdf'], ['ANJ, décision n° 2024-116, ajout de circusbet.fr', D + '2024-06/D%C3%A9cision%202024-116_Ajout%20de%20nom%20de%20domaine_BCFR2.pdf'], ['ANJ, décision n° 2024-165, stratégie promotionnelle 2025', D + '2024-12/D%C3%A9cision%20n%C2%B02024-165%20strat%C3%A9gie%20promotionnelle%20BCFR2.pdf'], ['SBC News, 19 juin 2024, « BetConstruct launches Circusbet.fr with Gaming1 »', null], ['circusbet.fr, mentions de bas de page', null], ['iGaming Business, septembre 2020, lancement de BarrièreBet', null], ['Eurosport, 2026, présentation de Circusbet', null]],
 },
 daznbet: {
   tagline: 'Les paris sportifs de la marque DAZN, agréés en France depuis juillet 2025.',

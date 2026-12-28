@@ -5,20 +5,28 @@ import { pages } from './src/pages.mjs';
 import { brands } from './src/brands.mjs';
 const read = async f => JSON.parse(await readFile(new URL(f, import.meta.url)));
 const at = f => new URL(f, import.meta.url);
-const prod = process.argv.includes('--prod');
+// Vercel: Production = yayım, Preview = qaralama. Dəyişən yoxdursa dayan, yoxsa canlı sayta qaralama çıxardı
+const vercel = process.argv.includes('--vercel');
+if (vercel && !process.env.VERCEL_ENV) { console.error('VERCEL_ENV yoxdur: Vercel → Settings → Environment Variables → "Automatically expose System Environment Variables" seçimini aç'); process.exit(1); }
+const prod = process.argv.includes('--prod') || (vercel && process.env.VERCEL_ENV === 'production');
 const cfg = await read('./site.config.json');
 // Naşirin şəxsi məlumatı git-ə düşməyən ayrıca fayldadır (.gitignore)
 if (existsSync(at('./site.config.private.json'))) Object.assign(cfg.editor, (await read('./site.config.private.json')).editor);
+// Vercel-də həmin fayl yoxdur: eyni JSON EDITOR_JSON mühit dəyişənindən oxunur
+else if (process.env.EDITOR_JSON) Object.assign(cfg.editor, JSON.parse(process.env.EDITOR_JSON).editor);
 const ops = (await read('./data/operators.json')).sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
 const errors = [], warnings = [];
 const todo = what => `<span class="todo">[À COMPLÉTER : ${what}]</span>`;
 const frDate = s => new Date(s + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
-const req = { siteUrl: cfg.siteUrl, contracts: cfg.contracts, updateFrequency: cfg.updateFrequency, 'mail.provider': cfg.mail.provider, 'mail.transfers': cfg.mail.transfers, 'mail.safeguard': cfg.mail.safeguard, 'host.logRetention': cfg.host.logRetention, govLogo: cfg.govLogo, robotoBold: cfg.robotoBold };
-for (const k of ['fullName', 'address', 'phone', 'email', 'registration']) req['editor.' + k] = cfg.editor[k];
+const req = { siteUrl: cfg.siteUrl, contracts: cfg.contracts, updateFrequency: cfg.updateFrequency, 'mail.provider': cfg.mail.provider, 'mail.transfers': cfg.mail.transfers, 'mail.safeguard': cfg.mail.safeguard, 'host.logRetention': cfg.host.logRetention, robotoBold: cfg.robotoBold };
+for (const k of ['fullName', 'address', 'email']) req['editor.' + k] = cfg.editor[k];
 for (const k of ['name', 'address', 'phone']) req['host.' + k] = cfg.host[k];
 for (const [k, v] of Object.entries(req)) if (!v) errors.push(`${k} : boşdur`);
-if (cfg.euRepresentative == null) errors.push('euRepresentative : GDPR 27 üzrə Aİ nümayəndəsi; hüquqşünas lazım olmadığını təsdiqləyibsə ""');
+// Google ayrıca tələb etmir, yerli hüquq tələb edir: yayımı dayandırmır, yalnız xatırladır
+if (!cfg.editor.phone) warnings.push('editor.phone : boşdur (Fransa LCEN qanunu naşirin telefonunu tələb edir)');
+if (!cfg.govLogo) warnings.push('govLogo : boşdur (Fransanın 2023 reklam qaydası xəbərdarlıq lövhəsində Hökumət loqosu tələb edir)');
+if (cfg.euRepresentative == null) warnings.push('euRepresentative : boşdur (GDPR 27; hüquqşünas lazım olmadığını təsdiqləyibsə "")');
 if (cfg.capitalLinks == null) errors.push('capitalLinks : pay yoxdursa "", varsa fransızca izah');
 if (cfg.siteUrl && !/^https:\/\/[^/]+$/.test(cfg.siteUrl)) errors.push('siteUrl : https://domen.com formatında, sonda / olmadan');
 const contracts = cfg.contracts;
@@ -29,9 +37,8 @@ for (const o of ops) {
   for (const u of all(o.url)) if (!u.startsWith('https://') || !o.domains.some(d => new URL(u).hostname === d || new URL(u).hostname.endsWith('.' + d))) errors.push(`${o.id} : url https deyil və ya agréé domendə deyil`);
   for (const u of all(o.affiliateUrl)) if (!/^https:\/\/[^/\s]+\.[^/\s]+/.test(u) || !URL.canParse(u)) errors.push(`${o.id} : affiliateUrl https deyil`);
     else {
-      const { hostname: h, searchParams: q } = new URL(u), on = l => l.some(d => h === d || h.endsWith('.' + d));
+      const { hostname: h } = new URL(u), on = l => l.some(d => h === d || h.endsWith('.' + d));
       if (!on(o.domains) && !on(cfg.trackingHosts || [])) errors.push(`${o.id} : affiliateUrl domeni (${h}) nə operatorun lisenziyalı domenidir, nə də trackingHosts siyahısındadır`);
-      else if (on(o.domains) && [...q.keys()].every(k => k.startsWith('utm_'))) warnings.push(`${o.id} : linkdə yalnız UTM var, partnyor kodu görünmür. Komissiyanın yazılacağını operatorla dəqiqləşdir`);
     }
   for (const f of ['url', 'affiliateUrl']) {
     if (o[f] && typeof o[f] === 'object') for (const k of Object.keys(o[f])) if (!['sport', 'cercle'].includes(k) || !o.cats.includes(k)) errors.push(`${o.id} : ${f} içində "${k}" bu operator üçün göstərilən kateqoriya deyil`);
@@ -63,11 +70,14 @@ if (prod && errors.length) { console.error('YAYIM DAYANDIRILDI:\n- ' + errors.jo
 const base = cfg.siteUrl || '';
 await rm(at('./dist/'), { recursive: true, force: true });
 await cp(at('./static/'), at('./dist/'), { recursive: true });
+// Google: footer-də lisenziya sahibi və nömrəsi (brands.mjs-dən yığılır)
+const LIC = { sport: 'paris sportifs', cercle: 'jeux de cercle' };
+const licences = visible.map(o => `${o.name} : ${o.entity}, ${brands[o.id].lic.filter(l => LIC[l[0]]).map(l => `${LIC[l[0]]} ${l[1]}`).join(' et ')}.`);
 const list = pages({ cfg, ops, frDate, todo });
 for (const p of list) {
   const file = p.path.endsWith('/') ? `./dist${p.path}index.html` : `./dist${p.path}`;
   await mkdir(new URL('.', at(file)), { recursive: true });
-  await writeFile(at(file), layout(p, { cfg, prod, base, frDate }));
+  await writeFile(at(file), layout(p, { cfg, prod, base, frDate, licences }));
 }
 await writeFile(at('./dist/assets/brands.css'), visible.filter(o => o.brand).map(o => `.b-${o.id}{--b:${o.brand[0]};--f:${o.brand[1]}}`).join('\n') + '\n');
 if (cfg.robotoBold) await writeFile(at('./dist/assets/roboto.css'), `@font-face{font-family:"Roboto Legal";src:url("/assets/${cfg.robotoBold}") format("woff2");font-weight:700;font-display:swap}\n`);
