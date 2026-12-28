@@ -3,7 +3,5 @@ dist/
 .claude/
 .DS_Store
 .env*
-# Naşirin şəxsi məlumatı
-site.config.private.json
 # Daxili audit hesabatları
 gambling-audit*.md

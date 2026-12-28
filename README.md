@@ -9,7 +9,7 @@
 ## Doldurulmalı fayllar
 `site.config.json`
 - `siteName`, `siteUrl` (`https://clairjeux.com`, domen alınandan sonra yazılır, sonda `/` olmadan)
-- `editor`: ad-soyad, ünvan, telefon, e-mail. Saytda açıq görünür. `registration` məcburi deyil: yalnız Fransa reyestrində (RCS/RNE) qeydiyyat varsa yazılır, boşdursa sətir görünmür. Dəyərləri `site.config.private.json` faylına yaz: `{"editor": {"fullName": "...", "address": "...", "email": "...", "phone": "..."}}`. Bu fayl git-ə düşmür, ona görə saytı quran hər kompüterdə ayrıca yaradılmalıdır.
+- `editor`: ad-soyad, ünvan, telefon, e-mail. Saytda açıq görünür. `registration` məcburi deyil: yalnız Fransa reyestrində (RCS/RNE) qeydiyyat varsa yazılır, boşdursa sətir görünmür.
 - `host`: hostinqin adı, ünvanı, telefonu, `logRetention` (fransızca, məsələn `30 jours`)
 - `mail`: `provider` və `transfers` (AB-dən kənara ötürmə haqqında fransızca cümlə)
 - `contracts`: müqaviləli operatorların `id`-ləri. **Saytda yalnız bu brendlər görünür.** Hazırda `["betsson", "bwin", "circusbet"]`. Qalan operatorlar `data/operators.json`-da qalmalıdır: "Vérifier un site" aləti onlardan istifadə edir.
@@ -32,8 +32,7 @@
 
 ## Vercel
 - Plan **Pro** olmalıdır: Hobby yalnız qeyri-kommersiya saytları üçündür. `host.logRetention` ("1 jour…") də Pro planına uyğundur, Observability Plus alınsa "30 jours…" yaz.
-- Settings → Environment Variables: `EDITOR_JSON` adı ilə `site.config.private.json` faylının bütün məzmununu əlavə et.
-- Həmin bölmədə "Automatically expose System Environment Variables" seçimi açıq olmalıdır. Bağlıdırsa, qurma dayanır.
+- Dəyişən əlavə etmək lazım deyil. Settings → Environment Variables bölməsində "Automatically expose System Environment Variables" seçimi açıq olmalıdır. Bağlıdırsa, qurma dayanır.
 - `vercel.json` qurma əmrini və təhlükəsizlik başlıqlarını verir (`build.mjs`-dəki `H` dəyişsə, orada da dəyiş). Production yalnız bütün məcburi sahələr dolu olanda qurulur, Preview qaralamadır (noindex).
 
 ## Hər ay

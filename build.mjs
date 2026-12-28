@@ -10,10 +10,6 @@ const vercel = process.argv.includes('--vercel');
 if (vercel && !process.env.VERCEL_ENV) { console.error('VERCEL_ENV yoxdur: Vercel → Settings → Environment Variables → "Automatically expose System Environment Variables" seçimini aç'); process.exit(1); }
 const prod = process.argv.includes('--prod') || (vercel && process.env.VERCEL_ENV === 'production');
 const cfg = await read('./site.config.json');
-// Naşirin şəxsi məlumatı git-ə düşməyən ayrıca fayldadır (.gitignore)
-if (existsSync(at('./site.config.private.json'))) Object.assign(cfg.editor, (await read('./site.config.private.json')).editor);
-// Vercel-də həmin fayl yoxdur: eyni JSON EDITOR_JSON mühit dəyişənindən oxunur
-else if (process.env.EDITOR_JSON) Object.assign(cfg.editor, JSON.parse(process.env.EDITOR_JSON).editor);
 const ops = (await read('./data/operators.json')).sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
 const errors = [], warnings = [];
 const todo = what => `<span class="todo">[À COMPLÉTER : ${what}]</span>`;
