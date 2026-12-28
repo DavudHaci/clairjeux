@@ -1,0 +1,32 @@
+{
+  "siteName": "Clair Jeux",
+  "siteUrl": null,
+  "editor": {
+    "fullName": null,
+    "address": null,
+    "phone": null,
+    "email": null,
+    "registration": null
+  },
+  "host": {
+    "name": null,
+    "address": null,
+    "phone": null,
+    "logRetention": null
+  },
+  "mail": {
+    "provider": "Google (Gmail)",
+    "transfers": "L’éditeur est établi en Azerbaïdjan, hors de l’Union européenne. Il consulte depuis ce pays les messages que vous lui envoyez et, si nécessaire, les journaux techniques. La Commission européenne n’a pas adopté de décision d’adéquation pour l’Azerbaïdjan. Google peut traiter les messages hors de l’Union européenne, notamment aux États-Unis.",
+    "safeguard": null
+  },
+  "euRepresentative": null,
+  "trackingHosts": [],
+  "contracts": ["betsson", "bwin", "circusbet"],
+  "capitalLinks": null,
+  "updateFrequency": null,
+  "govLogo": null,
+  "robotoBold": "roboto-bold.woff2",
+  "anjCheckedAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "policiesUpdatedAt": "2026-12-27"
+}

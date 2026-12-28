@@ -1,0 +1,12 @@
+{
+  "name": "comparateur-anj",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "node scripts/check.mjs && node build.mjs --prod",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
