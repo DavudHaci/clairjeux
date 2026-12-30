@@ -152,7 +152,7 @@ ${wall(shown)}
 </div>
 <h2>Et le casino en ligne ?</h2>
 <p class="prose">Les agréments de l’ANJ portent sur trois activités en ligne : les paris sportifs, les paris hippiques et les jeux de cercle. Aucun ne couvre les machines à sous, la roulette ou le blackjack en ligne. Un site qui en propose à des joueurs en France le fait donc sans agrément, et nous n’y renvoyons jamais.</p>
-<h2>Comprendre avant de jouer</h2>${guideList}
+<h2>Comprendre avant de parier</h2>${guideList}
 <h2>Qui paie ce site ?</h2><div class="prose"><p>${contractText}</p><p>${payText}</p></div></div>` },
 
 { path: '/paris-sportifs/', crumb: [[null, 'Paris sportifs']], title: `${shown.filter(o => o.cats.includes('sport')).length} sites de paris sportifs agréés ANJ : comparatif`, desc: `${esc(names(shown.filter(o => o.cats.includes('sport'))))} : exploitant, activités agréées par l’ANJ et service client, par ordre alphabétique. Liste non exhaustive.`,
@@ -177,8 +177,8 @@ ${wall(shown)}
 <p class="note">La date concerne la société qui exploite le site aujourd’hui : une marque peut avoir été agréée plus tôt au nom d’une autre société. Les sources figurent sur la page de chaque marque.</p></div>` },
 ...shown.map(brandPage),
 
-{ path: '/verifier-un-site/', crumb: [[null, 'Vérifier un site']], title: 'Vérifier si un site de jeu est agréé par l’ANJ', desc: 'Saisissez l’adresse d’un site de paris ou de poker pour savoir si elle figure dans la liste des opérateurs agréés par l’ANJ.',
-  body: `${head('Vérifier un site de jeu', 'Saisissez l’adresse exacte affichée dans votre navigateur.')}<div class="wrap"><div class="prose">${checker}
+{ path: '/verifier-un-site/', crumb: [[null, 'Vérifier un site']], title: 'Vérifier si un site de paris ou de poker est agréé ANJ', desc: 'Saisissez l’adresse d’un site de paris ou de poker pour savoir si elle figure dans la liste des opérateurs agréés par l’ANJ.',
+  body: `${head('Vérifier un site de paris ou de poker', 'Saisissez l’adresse exacte affichée dans votre navigateur.')}<div class="wrap"><div class="prose">${checker}
 <h2>Trois vérifications à faire vous-même</h2><ol class="steps">
 <li><strong>L’adresse exacte.</strong> Les sites agréés utilisent une adresse en .fr. La même marque en .com n’est pas le site agréé.</li>
 <li><strong>L’activité.</strong> Un agrément pour les paris sportifs n’autorise pas à proposer du poker. Regardez les deux.</li>
@@ -260,6 +260,7 @@ ${wall(shown)}
 { path: '/a-propos/', crumb: [[null, 'À propos']], title: `À propos de ${cfg.siteName}`, desc: 'Qui édite ce comparateur, dans quel but et selon quelles règles éditoriales.',
   body: `${head('À propos', 'Un comparateur financé par l’affiliation, limité aux opérateurs avec lesquels nous avons un contrat.')}${text(`
 <p>${esc(cfg.siteName)} aide les adultes résidant en France à reconnaître un site de paris sportifs ou de poker agréé et à comprendre ce que coûte le jeu.</p>
+<p>Le nom du site résume son but : rendre claires, avant tout pari, trois informations : quelle société exploite le site, quelles activités l’ANJ lui permet de proposer, et ce que l’opérateur garde en moyenne sur les mises.</p>
 <h2>Qui édite ce site</h2><p>${val(cfg.editor.fullName, 'prénom et nom de l’éditeur')}, personne physique, responsable de la publication et des contenus. Ses coordonnées complètes figurent dans les <a href="/mentions-legales/">mentions légales</a>.</p>
 <h2>Nos règles</h2><ul><li>Tous nos liens vers des sites de jeux mènent à des sites agréés par l’ANJ.</li><li>Chaque information sur un opérateur vient d’une source publique, indiquée sous le tableau ou en bas de la page de la marque.</li><li>Pas de note, pas d’avis inventé, pas de promesse de gain.</li><li>Nous ne présentons que des opérateurs avec lesquels nous avons un contrat, et nous le disons sur chaque liste.</li><li>Les liens rémunérés sont signalés à côté du lien.</li></ul>
 <h2>Comment le site est financé</h2><p>${contractText}</p><p>${payText} <a href="/fonctionnement-du-comparateur/">Tous les détails</a></p>`)}` },
@@ -297,6 +298,6 @@ ${wall(shown)}
 <h2>Propriété intellectuelle</h2><p>Les textes et outils du site ne peuvent être reproduits sans accord, sauf exceptions prévues par la loi.</p>
 <h2>Droit applicable</h2><p>Le droit français s’applique. Ces conditions ne privent le consommateur d’aucune protection légale.</p><p class="note">Mise à jour : ${upd}</p>`)}` },
 
-{ path: '/404.html', title: 'Page introuvable', desc: 'Cette page n’existe pas ou a été déplacée.', body: `${head('Page introuvable', 'Cette adresse n’existe pas ou a changé.')}<div class="wrap"><p><a href="/">Revenir à l’accueil</a> ou <a href="/verifier-un-site/">vérifier un site de jeu</a>.</p></div>` }
+{ path: '/404.html', title: 'Page introuvable', desc: 'Cette page n’existe pas ou a été déplacée.', body: `${head('Page introuvable', 'Cette adresse n’existe pas ou a changé.')}<div class="wrap"><p><a href="/">Revenir à l’accueil</a> ou <a href="/verifier-un-site/">vérifier un site de paris ou de poker</a>.</p></div>` }
   ];
 }

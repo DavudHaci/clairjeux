@@ -1,4 +1,4 @@
-# Clair Jeux: Fransa üçün ANJ lisenziyalı idman mərcləri və poker müqayisəsi
+# Clair Pari: Fransa üçün ANJ lisenziyalı idman mərcləri və poker müqayisəsi
 
 ## Əmrlər
 - `npm run build`: qaralama (noindex, çatışmayan yerlər qırmızı görünür)
@@ -8,7 +8,7 @@
 
 ## Doldurulmalı fayllar
 `site.config.json`
-- `siteName`, `siteUrl` (`https://clairjeux.com`, domen alınandan sonra yazılır, sonda `/` olmadan)
+- `siteName`, `siteUrl` (`https://www.clairpari.com`, sonda `/` olmadan)
 - `editor`: ad-soyad, ünvan, telefon, e-mail. Saytda açıq görünür. `registration` məcburi deyil: yalnız Fransa reyestrində (RCS/RNE) qeydiyyat varsa yazılır, boşdursa sətir görünmür.
 - `host`: hostinqin adı, ünvanı, telefonu, `logRetention` (fransızca, məsələn `30 jours`)
 - `mail`: `provider` və `transfers` (AB-dən kənara ötürmə haqqında fransızca cümlə)

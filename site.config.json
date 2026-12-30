@@ -1,6 +1,6 @@
 {
-  "siteName": "Clair Jeux",
-  "siteUrl": "https://www.clairjeux.com",
+  "siteName": "Clair Pari",
+  "siteUrl": "https://www.clairpari.com",
   "editor": {
     "fullName": "Kənan Əliyev",
     "address": "Bakı şəhəri, Nərimanov rayonu, F. Yusifov küçəsi, ev 42, m. 50, Bakı 3210, Azerbaïdjan",
@@ -27,6 +27,6 @@
   "govLogo": null,
   "robotoBold": "roboto-bold.woff2",
   "anjCheckedAt": "2026-12-26",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-30",
   "policiesUpdatedAt": "2026-12-28"
 }

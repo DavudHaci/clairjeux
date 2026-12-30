@@ -22,7 +22,7 @@ ${index ? `<link rel="canonical" href="${base}${path}">` : '<meta name="robots" 
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/brands.css">
 ${cfg.robotoBold ? '<link rel="stylesheet" href="/assets/roboto.css">\n' : ''}<script src="/assets/app.js" type="module"></script>
-<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(cfg.siteName)}"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
